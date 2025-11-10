@@ -74,7 +74,7 @@ export class onlineRewardViewCmpt extends BaseViewCmpt {
             App.view.showMsgTips("접속 보상 시간에 도달하지 못했습니다")
             return;
         }
-        window['Hi5'].loadAd(GlobalFuncHelper.Ad.reward_Login.aid);
+        window['Hi5'].loadAd(GlobalFuncHelper.getAd('reward_Login').aid);
     }
 
     reward_Login_Success(){

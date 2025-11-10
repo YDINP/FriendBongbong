@@ -1,4 +1,4 @@
-import { _decorator, Component, Node } from 'cc';
+import { _decorator, Component, Label, Node } from 'cc';
 import { BaseViewCmpt } from '../../components/baseViewCmpt';
 import { Advertise } from '../../wx/advertise';
 import { App } from '../../core/app';
@@ -12,8 +12,22 @@ const { ccclass, property } = _decorator;
 
 @ccclass('shopViewCmpt')
 export class shopViewCmpt extends BaseViewCmpt {    
+    @property(Label)
+    adsprice: Label;
+
+    @property(Label)
+    coinprice: Label;
+
     protected onLoad(): void {
         super.onLoad();
+
+        
+        const ads = GlobalFuncHelper.getProduct('ads');
+        const gold = GlobalFuncHelper.getProduct('gold');
+
+        this.adsprice.string = ads.price;
+        this.coinprice.string = gold.price;
+
     }
     loadExtraData(...args: any[]): void {
         Advertise.showBannerAds();
@@ -45,11 +59,13 @@ export class shopViewCmpt extends BaseViewCmpt {
     }
     onClick_btn3(){
         // 광고 제거
-        window['Hi5'].purchaseProduct(GlobalFuncHelper.Product.ads.pid);
+        const Product = GlobalFuncHelper.getProduct('ads');
+        window['Hi5'].purchaseProduct(Product.pid);
     }
     onClick_btn4(){
         // 코인 팩 01
-        window['Hi5'].purchaseProduct(GlobalFuncHelper.Product.gold.pid);
+        const Product = GlobalFuncHelper.getProduct('gold');
+        window['Hi5'].purchaseProduct(Product.pid);
     }
 }
 

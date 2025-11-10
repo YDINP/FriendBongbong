@@ -605,7 +605,7 @@ window['Hi5'].setItem("score", this.score, false);
                     this.reward_Tips_Success();
                     return;
                 }else{
-                    window['Hi5'].loadAd(GlobalFuncHelper.Ad.reward_Tips.aid);
+                    window['Hi5'].loadAd(GlobalFuncHelper.getAd('reward_Tips').aid);
                 }
             }
             return;
@@ -674,7 +674,7 @@ window['Hi5'].setItem("score", this.score, false);
                     this.reward_Refresh_Success();
                     return;
                 }else{
-                    window['Hi5'].loadAd(GlobalFuncHelper.Ad.reward_Refresh.aid);
+                    window['Hi5'].loadAd(GlobalFuncHelper.getAd('reward_Refresh').aid);
                 }
             }
             return;

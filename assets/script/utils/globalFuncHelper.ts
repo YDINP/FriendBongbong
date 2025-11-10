@@ -13,23 +13,46 @@ class Helper {
     public Language:string = LanguageEnum.English;
 
     public Product:any = {
-        gold:{pid:'ait.0000013589.7c37cfa4.4e6e8595ef.1176827259', amount:15000, price:'￦4,400'},
-        ads: {pid:'ait.0000013589.795abd69.5205a78d29.1176692568', amount:1, price:'￦3,300'},
+        gold:{pid:'gold', amount:15000, price:'￦4,400'},
+        ads: {pid:'ads', amount:1, price:'￦3,300'},
     }
     
     public Ad:any = {
-        reward_Tips:{aid:'ait.live.56605213a6df4cc3', amount:1, max:5},
-        reward_Refresh: {aid:'ait.live.6ec72a9162d042ec', amount:1, max:5},
-        reward_Login: {aid:'ait.live.2fe3222d8a2248a5', amount:1000, max:5},
-        default_ad: {aid:'ait.live.8f76dbeba8ff4e1d', amount:1, max:-1},
+        reward_Tips:{aid:'reward_Tips', amount:1, max:5},
+        reward_Refresh: {aid:'reward_Refresh', amount:1, max:5},
+        reward_Login: {aid:'reward_Login', amount:1000, max:5},
+        default_ad: {aid:'default_ad', amount:1, max:-1},
     }
+
+    getProduct(key){
+        if(window['Hi5'].PlatFormData.products.hasOwnProperty(key)){
+            return window['Hi5'].PlatFormData.products[key];
+        }else{
+            return this.Product[key];
+        }
+    }
+    getAd(key){
+        if(window['Hi5'].PlatFormData.ads.hasOwnProperty(key)){
+            return window['Hi5'].PlatFormData.ads[key];
+        }else{
+            return this.Ad[key];
+        }
+    }
+
+    getAdKey(aid){
+        for (const key in window['Hi5'].PlatFormData.ads) {
+            if(window['Hi5'].PlatFormData.ads[key].aid == aid) return key;
+        }
+        return '';
+    }
+
     /** debug info */
     pushDebugInfo(str: string) {
         this.debugInfo.push(str);
         if (this.debugInfo.length > 10000) {
             this.debugInfo.shift();
         }
-    }
+    } 
 
     getDebugInfo(): string[] {
         return this.debugInfo;

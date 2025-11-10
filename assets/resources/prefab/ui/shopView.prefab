@@ -1349,7 +1349,7 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 148.09765625,
+      "width": 30.24609375,
       "height": 71
     },
     "_anchorPoint": {
@@ -1385,7 +1385,7 @@
       "b": 255,
       "a": 255
     },
-    "_string": "￦3,300",
+    "_string": "0",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 40,
@@ -2189,7 +2189,7 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 148.09765625,
+      "width": 30.24609375,
       "height": 71
     },
     "_anchorPoint": {
@@ -2225,7 +2225,7 @@
       "b": 255,
       "a": 255
     },
-    "_string": "￦4,400",
+    "_string": "0",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 40,
@@ -5234,6 +5234,12 @@
     "isTouchSpaceClose": false,
     "isPlayOpenAnim": true,
     "isScreeShoot": false,
+    "adsprice": {
+      "__id__": 52
+    },
+    "coinprice": {
+      "__id__": 86
+    },
     "_id": ""
   },
   {

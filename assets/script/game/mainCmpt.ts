@@ -92,19 +92,21 @@ export class mainCmpt extends BaseNodeCmpt {
                     }else if(data.data.type == "dismissed"){
                         // 닫을때 처리 해보자.
                         if(Hi5.lastShowAd){
+                            //
+                            const adKey = GlobalFuncHelper.getAdKey(Hi5.lastAdId);
+                            //
                             setTimeout(() => {
-                                switch (Hi5.lastAdId) {
-                                    case GlobalFuncHelper.Ad.reward_Tips.aid:
+                                switch (adKey) {
+                                    case 'reward_Tips':
                                         App.event.emit(EventName.Game.reward_Tips_Success);
                                         break;
-                                    case GlobalFuncHelper.Ad.reward_Refresh.aid:
+                                    case 'reward_Refresh':
                                         App.event.emit(EventName.Game.reward_Refresh_Success);
                                         break;
-                                    case GlobalFuncHelper.Ad.reward_Login.aid:
+                                    case 'reward_Login':
                                         App.event.emit(EventName.Game.reward_Login_Success);
                                         break;
-                                    case GlobalFuncHelper.Ad.default_ad.aid:
-                                        
+                                    case 'default_ad':
                                         break;
                                     default:
                                         break;

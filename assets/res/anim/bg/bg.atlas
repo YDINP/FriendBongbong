@@ -1,0 +1,27 @@
+
+bg.png
+size: 934,550
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+bg_hua
+  rotate: false
+  xy: 2, 2
+  size: 906, 546
+  orig: 906, 546
+  offset: 0, 0
+  index: -1
+tig03
+  rotate: false
+  xy: 910, 532
+  size: 22, 16
+  orig: 22, 16
+  offset: 0, 0
+  index: -1
+tig04
+  rotate: false
+  xy: 910, 514
+  size: 18, 16
+  orig: 18, 16
+  offset: 0, 0
+  index: -1

@@ -52,9 +52,13 @@ const _Hi5 = {
     PlatFormData:{},
     current_time:0,
     callback: null,
+
     lastProductId: '',
-    lastAdId: '',
     lastShowAd: false,
+
+    lastProduct: undefined,
+    lastAd: undefined,
+
     // Init_SDK 으로 한번에 초기화 할수 없는 상황 . 
     // 먼저 저장하는 데이터 구조 초기화 , 다음 onMessage 콜백 함수 초기화 .
     Init_GameData(localGameData) {
@@ -145,19 +149,37 @@ const _Hi5 = {
     getProductItemList() {
         this.PostMessage(this.MESSAGE.ITEM_LIST, {});
     },
-    purchaseProduct(productId) {
-        this.lastProductId = productId;
-        this.PostMessage(this.MESSAGE.BUY_ITEM, {productId:productId});
+    purchaseProduct(product) {
+        if(this.lastProduct) {
+            return;
+        }
+        if(!product.hasOwnProperty('pid')){
+            alert('pid not found.');
+            return;
+        }
+        this.lastProduct = product;
+        this.PostMessage(this.MESSAGE.BUY_ITEM, {productId:this.lastProduct.pid});
     },
-    loadAd(adGroupId) {
+    loadAd(ad) {
+        if(this.lastAd) {
+            return;
+        }
+        if(!ad.hasOwnProperty('aid')){
+            alert('aid not found.');
+            return;
+        }
         this.lastShowAd = false;
-        this.lastAdId = adGroupId;
-        this.PostMessage(this.MESSAGE.LOAD_AD, {adGroupId:adGroupId});
+        this.lastAd = ad;
+        this.PostMessage(this.MESSAGE.LOAD_AD, {adGroupId:this.lastAd.aid});
     },
-    showAd(adGroupId) {
+    showAd(ad) {
+        if(!ad.hasOwnProperty('aid')){
+            alert('aid not found.');
+            return;
+        }
         this.lastShowAd = false;
-        this.lastAdId = adGroupId;
-        this.PostMessage(this.MESSAGE.SHOW_AD, {adGroupId:adGroupId});
+        this.lastAd = ad;
+        this.PostMessage(this.MESSAGE.SHOW_AD, {adGroupId:this.lastAd.aid});
     },
     submitScore(score) {
         this.PostMessage(this.MESSAGE.SUBMIT_SCORE, {score:score});

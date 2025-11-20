@@ -10,7 +10,7 @@ import { Advertise } from '../wx/advertise';
 import { SdkManager } from '../dy/DyManager';
 import { ksAdvertise } from '../ks/ksAdvertise';
 import { GlobalFuncHelper } from "../utils/globalFuncHelper"
-import { StorageHelper , StorageHelperKey} from "../utils/storageHelper"
+import { StorageHelper, StorageHelperKey } from "../utils/storageHelper"
 
 import Hi5 from './Hi5';
 
@@ -32,7 +32,7 @@ export class mainCmpt extends BaseNodeCmpt {
     onLoad() {
         super.onLoad();
 
-        window['Hi5'] = Hi5; 
+        window['Hi5'] = Hi5;
         const localGameData = {
         }
         window['Hi5'].Init_SDK(this.Hi5_onPostMessage.bind(this), localGameData);
@@ -54,7 +54,7 @@ export class mainCmpt extends BaseNodeCmpt {
     Hi5_onPostMessage(data) {
         const Hi5 = window['Hi5'];
         Hi5.log(data.fromhi5action)
-        switch(data.fromhi5action){
+        switch (data.fromhi5action) {
 
             case Hi5.MESSAGE.GAME_DATA:
                 // Hi5.LoadEnd() 호출한후에 SDK측에서 유저 정보 , 저장된 게임 데이타 보내줌.
@@ -80,23 +80,23 @@ export class mainCmpt extends BaseNodeCmpt {
                 //{status:0, msg:''} status=0 일떄 성공, >0 이면 실패 , msg에 실패 노트.
                 Hi5.log(data.data)
                 break;
-                
+
             case Hi5.MESSAGE.SHOW_AD:
                 // {status:0, type:'show|userEarnedReward', msg:'', addata:{}}
-                console.log("lastAdId--> "+Hi5.lastAdId);
-                if(data.data.status === 0){
+                console.log("lastAdId--> " + Hi5.lastAd.aid);
+                if (data.data.status === 0) {
                     Hi5.log(data.data.type)
-                    if(data.data.type == "show" || data.data.type == "userEarnedReward"){
+                    if (data.data.type == "show" || data.data.type == "userEarnedReward") {
                         // 보여줄때 기록하고 ,
                         Hi5.lastShowAd = true;
-                    }else if(data.data.type == "dismissed"){
+                    } else if (data.data.type == "dismissed") {
                         // 닫을때 처리 해보자.
-                        if(Hi5.lastShowAd){
+                        if (Hi5.lastShowAd && Hi5.lastAd) {
                             //
-                            const adKey = GlobalFuncHelper.getAdKey(Hi5.lastAdId);
+                            console.log("adKey--> " + Hi5.lastAd.key);
                             //
                             setTimeout(() => {
-                                switch (adKey) {
+                                switch (Hi5.lastAd.key) {
                                     case 'reward_Tips':
                                         App.event.emit(EventName.Game.reward_Tips_Success);
                                         break;
@@ -112,27 +112,30 @@ export class mainCmpt extends BaseNodeCmpt {
                                         break;
                                 }
                                 Hi5.lastShowAd = false;
-                                Hi5.lastAdId = ""; // 혹시 한번 이상 호출 방지.
+                                Hi5.lastAd = undefined;
                             }, 200);
+                        }else{
+                            Hi5.lastShowAd = false;
+                            Hi5.lastAd = undefined;
                         }
                         App.audio.resumeMusic();
                     }
-                }else{
+                } else {
                     Hi5.log(data.data.msg)
                     Hi5.lastShowAd = false;
-                    Hi5.lastAdId = "";
+                    Hi5.lastAd = undefined;
                 }
                 break;
             case Hi5.MESSAGE.LOAD_AD:
                 // {status:0,event:event, msg:''}
-                console.log("lastAdId--> "+Hi5.lastAdId);
-                if(data.data.status === 0){
+                console.log("lastAdId--> " + Hi5.lastAd.aid);
+                if (data.data.status === 0) {
                     App.audio.stopMusic();
-                    Hi5.showAd(Hi5.lastAdId);
-                }else{
+                    Hi5.showAd(Hi5.lastAd);
+                } else {
                     Hi5.log(data.data.msg);
                     App.audio.resumeMusic();
-                    Hi5.lastAdId = "";
+                    Hi5.lastAd = undefined;
                 }
                 break;
             case Hi5.MESSAGE.ITEM_LIST:
@@ -154,7 +157,7 @@ export class mainCmpt extends BaseNodeCmpt {
                             "sku": "ait.0000009586.041973a0.2ba689033a.1297313568"
                         }
                     ]
-                */	
+                */
                 Hi5.log(data.data)
                 break;
             case Hi5.MESSAGE.BUY_ITEM:
@@ -178,21 +181,27 @@ export class mainCmpt extends BaseNodeCmpt {
                     }
                 */
                 Hi5.log(data.data);
-                Hi5.log("lastProductId--> "+Hi5.lastProductId);
-               if(data.data.status==0){
-                    if(Hi5.lastProductId == GlobalFuncHelper.Product.gold.pid){
-                        GlobalFuncHelper.setGold(GlobalFuncHelper.Product.gold.amount);
-                        App.view.showMsgTips("코인 "+GlobalFuncHelper.Product.gold.amount+"개 구매 성공");
+                Hi5.log("lastProductId--> " + Hi5.lastProduct.pid);
+                if (data.data.status == 0 && Hi5.lastProduct ) {
+                    switch (Hi5.lastProduct.key) {
+                        case 'gold':
+                            GlobalFuncHelper.setGold(Hi5.lastProduct.amount);
+                            App.view.showMsgTips("코인 " + Hi5.lastProduct.amount + "개 구매 성공");
+                            break;
+
+                        case 'ads':
+                            StorageHelper.setData(StorageHelperKey.Ads, 1);
+                            window['Hi5'].SaveData();
+                            App.view.showMsgTips("광고 제거 성공");
+                            App.event.emit(EventName.Game.UpdataGold);
+                            break;
+                        default:
+                            break;
                     }
-                    
-                    if(Hi5.lastProductId == GlobalFuncHelper.Product.ads.pid){
-                        StorageHelper.setData(StorageHelperKey.Ads, 1);
-                        App.view.showMsgTips("광고 제거 성공");
-                        App.event.emit(EventName.Game.UpdataGold);
-                    }
-               }
-               
-                Hi5.log(data.data)
+                }
+                Hi5.lastProduct = undefined;//   
+
+                
                 break;
             case Hi5.MESSAGE.SUBMIT_SCORE:
                 // {status:0,event:event, msg:''}
@@ -208,35 +217,35 @@ export class mainCmpt extends BaseNodeCmpt {
                 break;
             case Hi5.MESSAGE.INVITE_FRIEND_REWARDS:
                 //{status:0, reward:{amount: event.data.rewardAmount, unit: event.data.rewardUnit}, msg:''}
-                if(data.data.status === 0){
+                if (data.data.status === 0) {
                     //성공시
                     Hi5.log(data.data.reward)
-                }else{
+                } else {
                     Hi5.log(data.data.msg)
                 }
                 break;
 
             /** H5 SDK 메인 메뉴 창으로 컨트롤 할 경우에만 이하 이벤트 대응 필요 **/
-            case Hi5.MESSAGE.START_GAME: 
+            case Hi5.MESSAGE.START_GAME:
                 // 메인 메뉴에서 [게임 시작] 클릭 햇을때 
                 break;
-            case Hi5.MESSAGE.RESTART_GAME: 
+            case Hi5.MESSAGE.RESTART_GAME:
                 // 메인 메뉴에서 [다시 시작] 클릭 햇을때 
                 break;
-            case Hi5.MESSAGE.RANK_DATA: 
+            case Hi5.MESSAGE.RANK_DATA:
                 // 랭킹정보 요청후 , 랭킹정보 받음.
                 break;
-            case Hi5.MESSAGE.GAME_SETTINGS: 
+            case Hi5.MESSAGE.GAME_SETTINGS:
                 // 게임 셋팅 창 호출 받었을떄. 
                 break;
-            case Hi5.MESSAGE.SOUND: 
+            case Hi5.MESSAGE.SOUND:
                 // data.data.sound 값이 on,off
                 break;
         }
     }
 
     /** 初始化广告 */
-    initAdvertise(){
+    initAdvertise() {
         // if(this.bannerAds){
         //     Advertise.bannerId = this.bannerAds;
         //     SdkManager.instance.bannerId = this.bannerAds;
@@ -265,7 +274,7 @@ export class mainCmpt extends BaseNodeCmpt {
         App.view.openView(ViewName.Single.eLoadingView);
 
 
-        
+
         // App.view.openView(ViewName.Single.eGameView);
         // this.scheduleOnce(() => {
         //     console.log(LevelConfig.getDefaultData());

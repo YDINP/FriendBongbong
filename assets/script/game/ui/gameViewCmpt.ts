@@ -605,7 +605,8 @@ window['Hi5'].setItem("score", this.score, false);
                     this.reward_Tips_Success();
                     return;
                 }else{
-                    window['Hi5'].loadAd(GlobalFuncHelper.getAd('reward_Tips').aid);
+                    const ad = GlobalFuncHelper.getAd('reward_Tips');
+                    window['Hi5'].loadAd(ad);
                 }
             }
             return;
@@ -653,14 +654,13 @@ window['Hi5'].setItem("score", this.score, false);
 
     /** 刷新道具道具 */
     onClick_refreshBtn(){
-        App.audio.play('button_click');
+        // App.audio.play('button_click');
         
         if(this.toolBg.active)return;
         if(this.born.children.length<6){
             App.view.showMsgTips("과일이 없습니다.");
             return;
         }
-        App.audio.play('tool_refresh');
 
         let count = LevelConfig.getToolsCount(StorageHelperKey.RefreshTools);
         if(count<=0){
@@ -674,11 +674,14 @@ window['Hi5'].setItem("score", this.score, false);
                     this.reward_Refresh_Success();
                     return;
                 }else{
-                    window['Hi5'].loadAd(GlobalFuncHelper.getAd('reward_Refresh').aid);
+                    const ad = GlobalFuncHelper.getAd('reward_Refresh');
+                    window['Hi5'].loadAd(ad);
                 }
             }
             return;
         }
+        //
+        App.audio.play('tool_refresh');
         this.refreshTools();
         LevelConfig.addToolsCount(StorageHelperKey.RefreshTools,-1);
         this.refreshBaseInfo();

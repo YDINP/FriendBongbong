@@ -5,5 +5,8 @@
     "version": "3.8.6"
   },
   "_sourceId": "d5d276b9-ed8c-4ddb-969b-bdc8eb2dbcee",
-  "_storeId": "5b4d50837305fbde55a49140d879f05a"
+  "_storeId": "5b4d50837305fbde55a49140d879f05a",
+  "devDependencies": {
+    "@TinycellCorp/hi5-cli": "^1.0.12"
+  }
 }

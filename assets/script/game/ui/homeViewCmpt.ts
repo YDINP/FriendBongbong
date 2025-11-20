@@ -57,6 +57,12 @@ export class homeViewCmpt extends BaseViewCmpt {
         App.audio.play('background', SoundType.Music, true);
         this.initData();
         this.updateInfo();
+
+        const btnRank = this.node.getChildByPath("top/rank");
+        const platform = window['Hi5'].getPlatform();
+        if (btnRank && platform === 'google') {
+            btnRank.active = false;
+        }
     }
 
     setSafeAreaPos(){

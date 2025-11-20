@@ -25,25 +25,20 @@ class Helper {
     }
 
     getProduct(key){
+        let item = this.Product[key];
         if(window['Hi5'].PlatFormData.products.hasOwnProperty(key)){
-            return window['Hi5'].PlatFormData.products[key];
-        }else{
-            return this.Product[key];
+            item['key'] = key;
+            item['pid'] = window['Hi5'].PlatFormData.products[key].pid;
         }
+        return item;
     }
     getAd(key){
+        let item = this.Ad[key];
         if(window['Hi5'].PlatFormData.ads.hasOwnProperty(key)){
-            return window['Hi5'].PlatFormData.ads[key];
-        }else{
-            return this.Ad[key];
+            item['key'] = key;
+            item['aid'] = window['Hi5'].PlatFormData.ads[key].aid;
         }
-    }
-
-    getAdKey(aid){
-        for (const key in window['Hi5'].PlatFormData.ads) {
-            if(window['Hi5'].PlatFormData.ads[key].aid == aid) return key;
-        }
-        return '';
+        return item;
     }
 
     /** debug info */

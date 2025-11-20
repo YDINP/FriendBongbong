@@ -71,7 +71,8 @@ class GameApp extends SingletonClass<GameApp> {
         const noAd = window['Hi5'].getItem(StorageHelperKey.Ads, 0);
         if(noAd == 1){//광고 삭제 결제를 햇으면;
         }else{
-            window['Hi5'].loadAd(GlobalFuncHelper.getAd('default_ad').aid);
+            const ad = GlobalFuncHelper.getAd('default_ad');
+            window['Hi5'].loadAd(ad);
         }
     }
 }
